@@ -3355,6 +3355,46 @@
    "min_pct": -15.9,
    "source": "Colorado Division of Insurance (SERFF)",
    "url": "https://serff-sfa.naic.org/serff/sfa/search/filingSummary.xhtml?filingId=134591314"
+  },
+  {
+   "carrier": "Allstate",
+   "state": "TX",
+   "pct": 11.6,
+   "dir": "increase",
+   "effective": "2026-10-26",
+   "source": "TX TDI rate filing ALSE-135136246 (data.texas.gov)",
+   "url": "https://data.texas.gov/d/iubg-btfs",
+   "note": "Allstate County Mutual Insurance Company, +11.6%, effective 2026-10-26 (ACM PPA (Access))."
+  },
+  {
+   "carrier": "Allstate",
+   "state": "TX",
+   "pct": 6.0,
+   "dir": "increase",
+   "effective": "2026-10-26",
+   "source": "TX TDI rate filing ALSE-135136057 (data.texas.gov)",
+   "url": "https://data.texas.gov/d/iubg-btfs",
+   "note": "Allstate Fire And Casualty Insurance Company, +6%, effective 2026-10-26 (AFCIC PPA)."
+  },
+  {
+   "carrier": "State Farm",
+   "state": "TX",
+   "pct": 4.3,
+   "dir": "decrease",
+   "effective": "2026-04-15",
+   "source": "TX TDI rate filing SFMA-134873829 (data.texas.gov)",
+   "url": "https://data.texas.gov/d/iubg-btfs",
+   "note": "State Farm Mutual Automobile Insurance Company (dominant of 2 entities; -4.3% to +1.7%), -4.3%, effective 2026-04-15 (PV-49058)."
+  },
+  {
+   "carrier": "Texas Farm Bureau",
+   "state": "TX",
+   "pct": 4.1,
+   "dir": "decrease",
+   "effective": "2026-05-01",
+   "source": "TX TDI rate filing TXFB-134919025 (data.texas.gov)",
+   "url": "https://data.texas.gov/d/iubg-btfs",
+   "note": "Texas Farm Bureau Mutual Insurance Company (dominant of 4 entities; -4.1% to +0.0%), -4.1%, effective 2026-05-01 (PPA_20260501_Rates_TFB_Grp)."
   }
  ]
 }

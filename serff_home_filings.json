@@ -66,9 +66,17 @@
     "state": "LA",
     "line": "home",
     "kept": 9
+   },
+   {
+    "state": "TX+CA",
+    "date_pulled": "2026-12-03",
+    "method": "open data (TDI Socrata + CDI YTD xlsx)",
+    "scanned": 7,
+    "kept": 5,
+    "note": "merge_open_data.py"
    }
   ],
-  "last_updated": "2026-10-13"
+  "last_updated": "2026-12-03"
  },
  "filings": [
   {
@@ -9552,6 +9560,32 @@
    "max_pct": null,
    "min_pct": null,
    "note": "Indicated +24.0%, took +10.9% — gap unclosed. Indicated +24.0%; took +10.9%."
+  },
+  {
+   "state": "TX",
+   "line": "home",
+   "carrier": "State Farm",
+   "entity": "State Farm Lloyds",
+   "tracking": "SFMA-135023749",
+   "url": "https://data.texas.gov/d/iubg-btfs",
+   "product": "HO-49633",
+   "filing_type": null,
+   "disposition_date": "2026-07-29",
+   "effective_new": "2026-09-01",
+   "effective_renewal": "2026-11-01",
+   "overall_pct": 4.0,
+   "indicated_pct": null,
+   "prior_revision_pct": null,
+   "written_premium": null,
+   "written_premium_change": null,
+   "affected": null,
+   "count_basis": null,
+   "coverage_changes": null,
+   "premium_as_of": null,
+   "recorded_date": "2026-12-03",
+   "status": "Closed",
+   "source_note": "TX TDI open data (data.texas.gov iubg-btfs); no PH/premium; file-and-use.",
+   "note": null
   }
  ]
 }

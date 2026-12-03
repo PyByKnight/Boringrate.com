@@ -48,3 +48,6 @@ Read every program's special terms; flag these to the owner:
   index.html. Workarounds: brand direct-invite link (Lemonade partners page) bypasses the marketplace;
   appeal via Impact support; reapply at higher traffic.
 - 2026-11-20 Impact support ticket #927690 opened (asked for decline reason). Decline email gave none.
+- 2026-12-03 Impact support replied: won't disclose marketplace minimums. Path = apply to each brand's own
+  program page (search "[Brand] affiliate program"); brand approval grants platform access without the
+  marketplace. Next: Lemonade + The Zebra direct application links.

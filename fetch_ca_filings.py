@@ -47,8 +47,13 @@ LINE_TYPE_OK = "PERSONAL"
 # PROGRAM carries the scope the line code flattens away. "RENTAL DWELLING" is a landlord
 # dwelling-fire policy, not owner-occupied homeowners — State Farm General's +32.8% was that,
 # and reads as a homeowners increase if PROGRAM is discarded (as it was).
+# Renters/condo (HO-4/HO-6) are not owner-occupied homeowners either: State Farm General's
+# SFMA-134139931 "+40.8% requested / +8.7% approved" is "Homeowners - Renters/Condominium
+# Unitowners" and would publish as a State Farm HOME increase. "Homeowners - Non-Tenant" (the
+# real HO program, SFMA-134139896) must survive, hence the lookbehind.
 PROGRAM_REJECT = re.compile(r"rental dwelling|dwelling fire|landlord|street legal|off-?road|"
-                            r"motorcycle|commercial", re.I)
+                            r"motorcycle|commercial|\brenters?\b|condominium|unit ?owners|"
+                            r"(?<!non-)tenant", re.I)
 
 FAMILY = [
     ("state farm", "State Farm"), ("geico", "GEICO"), ("government employees", "GEICO"),

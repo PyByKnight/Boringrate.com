@@ -935,7 +935,7 @@ function renderAgentPanel() {
         '<div class="agent-card-city">' + a.city + '</div>' +
         agentStarHTML(a) +
         '<div class="agent-card-tag">' + a.tag + '</div>' +
-        '<a class="agent-card-link" href="' + a.url + '" target="_blank" rel="noopener noreferrer">Get quotes →</a>' +
+        '<a class="agent-card-link" href="' + a.url + '" target="_blank" rel="noopener">Get quotes →</a>' +
       '</div>';
     }).join('') +
     (hasMore ? '<button class="agent-show-more" onclick="this.closest(\'.agent-panel\').querySelectorAll(\'.agent-card-hidden\').forEach(function(el){el.classList.remove(\'agent-card-hidden\')});this.remove()">Show ' + (agents.length - 3) + ' more agents</button>' : '');

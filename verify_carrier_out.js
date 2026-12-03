@@ -38,7 +38,7 @@ function load(file, path, partnerName) {
     for (const r of base.rows) {
       if (r.partner !== "0") bad(r.name + " partner flag " + r.partner);
       if (!/utm_source=boringrate&utm_medium=referral&utm_campaign=/.test(r.href) && !/#$/.test(r.href)) bad(r.name + " no UTM " + r.href);
-      if (!/noreferrer/.test(r.rel)) bad(r.name + " rel " + r.rel);
+      if (!/noopener/.test(r.rel) || /noreferrer/.test(r.rel)) bad(r.name + " rel " + r.rel);
     }
     if (/rank-partner-note/.test(base.foot)) bad("partner note shown with no partners");
     const target = base.rows[2].name;

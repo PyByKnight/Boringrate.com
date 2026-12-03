@@ -4,8 +4,10 @@
  * The tool passes the carrier's canonical site; this returns the href to use.
  *
  *  - Non-partner carriers: canonical URL + UTM tags, so the carrier's own analytics
- *    credit BoringRate for the visit (the links are rel=noreferrer, so without UTMs
- *    these clicks land as "direct").
+ *    credit BoringRate for the visit. Links are rel=noopener only (NOT noreferrer, removed
+ *    2026-12-03): the browser default policy (strict-origin-when-cross-origin) sends the
+ *    carrier just "https://boringrate.com/" - no path, no ?zip= - so the referrer is a
+ *    second, privacy-safe credit signal for carriers whose analytics ignore UTMs.
  *  - Partner carriers (affiliate / pay-per-quote programs): the program's tracking
  *    URL with sub-IDs, rel="sponsored".
  *
@@ -42,7 +44,7 @@
     if (p && p.url && (!p.products || p.products.indexOf(ctx && ctx.product) > -1)) {
       return { href: fill(p.url, ctx), rel: "sponsored noopener", partner: true };
     }
-    return { href: withUtm(canonicalUrl, ctx && ctx.product), rel: "noopener noreferrer", partner: false };
+    return { href: withUtm(canonicalUrl, ctx && ctx.product), rel: "noopener", partner: false };
   };
 
   // Shown under the results only when a partner link is actually on screen.

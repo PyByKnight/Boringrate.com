@@ -1,6 +1,11 @@
 # BoringRate — Session Notes
 _Last updated: 2026-11-20 (Opus 5.5)_
 
+## ▶▶ 2026-12-03 — GSC 404 validation restarted (no code change)
+- Export in `_gsc/2026-12-03-indexing/` (a/ = coverage, validation/ = 404 table).
+- All 14 404s are dead links that are already gone: 4 `/home/*.html` footer links (fixed abd6ede7 on 11-19; checked live), renters hubs + favicon now 200, plus `/yr</span>`, `${slug}` and `/metro/`, which Google misread from page code.
+- Previous validation FAILED because Google re-crawled /home/credit-score-insurance.html on 11-20 (stale link). Owner clicked "Start new validation" 12-03; recheck in ~2 wks. No redirects (GitHub Pages).
+
 ## ▶▶ 2026-11-20 — AFFILIATE / REFERRAL LINK LAYER (all pushed)
 **Owner model:** affiliate links go IN the ranked listing (NerdWallet model). Every high-volume carrier stays
 listed whether it pays or not; rank order + rate estimates never change for money. Future lever = less

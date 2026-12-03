@@ -205,7 +205,7 @@ privacy_body = """
 
       <h2><span class="num">§ 02</span>Advertising</h2>
 
-      <p>Article pages may show ads served by Google AdSense. <strong>The rate tools and their results never show ads</strong>, and no advertiser can pay to change a ranking or a rate estimate (see <a href="/editorial-standards.html">editorial standards</a>).</p>
+      <p>Articles and filing pages may show ads served by Google AdSense. The rate tools may show one labeled ad <strong>below</strong> the results, <strong>never inside or beside the ranking</strong>, and no advertiser can pay to change a ranking or a rate estimate (see <a href="/editorial-standards.html">editorial standards</a>).</p>
 
       <p>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</p>
 
@@ -284,11 +284,11 @@ pages = [
          body=ed_body, jsonld=ed_jsonld),
     dict(path="privacy.html",
          title="Privacy Policy",
-         desc="What BoringRate collects (cookieless analytics, the ZIP you enter in a tool), how Google ads on article pages use cookies, and how to opt out.",
+         desc="What BoringRate collects (cookieless analytics, the ZIP you enter in a tool), how Google ads use cookies, and how to opt out.",
          slug="privacy.html",
          kicker="§ Privacy",
          h1_html="What we collect, and <em>what we don't.</em>",
-         deck="No accounts, no lead forms, no selling your details. Cookieless analytics, and Google ads on article pages only.",
+         deck="No accounts, no lead forms, no selling your details. Cookieless analytics, and labeled Google ads kept apart from the rankings.",
          meta_line="Last updated · November 2026",
          body=privacy_body, jsonld=privacy_jsonld),
     dict(path="contact.html",

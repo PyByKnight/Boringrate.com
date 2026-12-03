@@ -469,8 +469,8 @@ def build():
     <div class="article-byline">BoringRate Editorial &nbsp;·&nbsp; sourced from state DOI filings</div>
   </div>
   <div class="article-body">
-    {intro}
     {rf_zip}
+    {intro}
     {controls}
     {table}
     {CTA_TILES}

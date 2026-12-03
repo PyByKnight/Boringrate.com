@@ -52,6 +52,12 @@ def _auth():
         if not m:
             sys.exit(f'{CURL}: no quoted URL found — re-copy with "Copy as cURL".')
         url = m.group(1)
+        # Any captured dashboard request will do (stats, metrics, pageviews...): keep its
+        # host + auth, point the path at this site's raw events endpoint.
+        url = re.sub(r'(/websites/)[0-9a-f-]{36}(/[^?]*)?', r'\g<1>%s/events' % SITE, url, count=1)
+        if '/websites/' not in url:
+            sys.exit(f'{CURL}: copied request is not a /websites/... API call — pick one '
+                     f'whose name starts with stats, metrics or pageviews.')
         hdrs = {h.group(1).strip(): h.group(2).strip()
                 for h in re.finditer(r"-H\s+'([^:]+):\s*([^']*)'", raw)}
         hdrs.setdefault('accept', 'application/json')

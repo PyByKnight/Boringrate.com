@@ -2,10 +2,16 @@
 # -*- coding: utf-8 -*-
 """Install (or remove) the Google AdSense loader on CONTENT pages only, and write /ads.txt.
 
-Policy (owner decision 2026-11-11): ads may run on articles, guides, trackers and filing pages
-to measure revenue potential. They NEVER run on the rate tools or their results, the coverage
-calculators, or the trust pages - payment must never sit next to a ranking it could appear
-to influence (editorial standards § 02).
+Policy (owner decision 2026-11-11, corrected 2026-11-17 + 2026-12-03): ads may run on articles,
+guides, trackers and filing pages. The rate tools get ONE manual unit, labeled, BELOW the results
+(after the cross-sell) - never inside or beside the ranked list, and never Auto ads (which could
+land inside it). Payment never orders or changes a ranking (editorial standards § 02). Coverage
+calculators and trust pages stay ad-free.
+
+Tool unit: adsense.json {"slots": {"tool": "<id>"}} turns it on for TOOL_PAGES. Without that id the
+tool pages get no loader at all (and any old one is stripped). BEFORE setting the id, exclude
+/, /home/ and /renters/ from Auto ads in AdSense (Ads -> boringrate.com -> Page exclusions), or
+Auto ads will place units inside the ranking.
 
 Config lives in adsense.json:  {"client": "ca-pub-XXXXXXXXXXXXXXXX"}
 Until that file holds a real publisher id this script is a no-op, so it is safe in rebuild.sh.
@@ -31,6 +37,10 @@ META_MARK = "<!-- br-adsense-meta -->"
 CFG = ROOT / "adsense.json"
 
 # Never ads: tools + results, calculators, trust/policy pages, templates, previews.
+# Rate tools: no content loader/units; they get only the gated tool unit (see TOOL_PAGES).
+TOOL_PAGES = {  # page -> id of the block the unit goes straight after (the cross-sell link)
+    "index.html": "crossSellRenters", "home/index.html": "crossSellAuto", "renters/index.html": "crossSellAuto",
+}
 EXCLUDE = {
     "index.html", "home/index.html", "renters/index.html",
     "coverage.html", "home/coverage.html", "renters/coverage.html",
@@ -67,7 +77,7 @@ def slots():
 # ── In-article units ──────────────────────────────────────────────────────────────────
 # Each unit is ONE self-contained marked block (start/end comments) so it can be found,
 # updated (new slot id) or removed without touching anything around it.
-UNIT_RX = re.compile(r"<!-- br-ad:(intro|prefaq) -->.*?<!-- /br-ad -->\n?", re.S)
+UNIT_RX = re.compile(r"<!-- br-ad:(intro|prefaq|tool) -->.*?<!-- /br-ad -->\n?", re.S)
 AD_CSS_MARK = "<!-- br-ad-css -->"
 AD_CSS = (AD_CSS_MARK + "<style>.br-ad{margin:30px 0;padding-top:10px;border-top:1px solid var(--rule,#d8d0bd);"
           "min-height:120px;}.br-ad-label{font-family:var(--mono,ui-monospace,monospace);font-size:10.5px;"
@@ -82,6 +92,35 @@ def unit(c, name, slot):
             f'<ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" '
             f'data-ad-format="fluid" data-ad-client="{c}" data-ad-slot="{slot}"></ins>'
             f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div><!-- /br-ad -->\n')
+
+
+def tool_unit(c, slot):
+    """Hidden until #rankList has rows, then shown + filled once (AdSense can't fill a hidden slot).
+    Own <script> inside the marked block - no existing script is touched (CLAUDE.md)."""
+    return (f'<!-- br-ad:tool --><div class="br-ad br-ad-tool" id="brToolAd" hidden role="complementary" '
+            f'aria-label="Advertisement"><div class="br-ad-label">Advertisement</div>'
+            f'<ins class="adsbygoogle" style="display:block" data-ad-client="{c}" data-ad-slot="{slot}" '
+            f'data-ad-format="auto" data-full-width-responsive="true"></ins></div>'
+            '<script>(function(){var a=document.getElementById("brToolAd"),l=document.getElementById("rankList");'
+            'if(!a||!l)return;var o;function go(){if(!l.children.length)return;if(o)o.disconnect();a.hidden=false;'
+            'try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}}'
+            'if(l.children.length){go();}else{o=new MutationObserver(go);o.observe(l,{childList:true});}})();</script>'
+            '<!-- /br-ad -->\n')
+
+
+def place_tool(s, c, slot, anchor_id):
+    """Strip ours, then (slot set) re-add loader + CSS + unit after the anchor block. Returns (s, placed)."""
+    rx = re.compile(re.escape(MARK) + r'<script async src="https://pagead2\.googlesyndication\.com[^"]*" crossorigin="anonymous"></script>\n?')
+    s = UNIT_RX.sub("", rx.sub("", s)).replace(AD_CSS, "")
+    if not slot:
+        return s, False
+    m = re.search(r'<a class="cross-sell" id="%s"' % re.escape(anchor_id), s)
+    if not m:
+        sys.exit(f"tool ad anchor #{anchor_id} not found - fix TOOL_PAGES before applying")
+    end = s.index("</a>", m.end()) + len("</a>")
+    s = s[:end] + tool_unit(c, slot) + s[end:]
+    i = s.index("</head>")
+    return s[:i] + snippet(c) + AD_CSS + s[i:], True
 
 
 def anchors(s):
@@ -223,7 +262,7 @@ def main():
         else:
             todo.append((p, s))
     # Excluded pages must never carry it, even if a past run or a hand edit put it there.
-    leaked = [r for r in EXCLUDE if (ROOT / r).exists() and MARK in (ROOT / r).read_text(encoding="utf-8")]
+    leaked = [r for r in EXCLUDE - set(TOOL_PAGES) if (ROOT / r).exists() and MARK in (ROOT / r).read_text(encoding="utf-8")]
     if leaked:
         sys.exit(f"AdSense loader found on excluded pages {leaked} - run --remove, then --apply")
     print(f"adsense {c}: {len(todo)} pages to patch, {have} already have it, {len(nohead)} without </head>")
@@ -252,6 +291,15 @@ def main():
         if s1 != s0:
             p.write_text(s1, encoding="utf-8")
     print(f"in-article units: {dict(nu) or 'none (no slot ids in adsense.json)'}")
+    nt = 0
+    for rel, anchor_id in TOOL_PAGES.items():
+        p = ROOT / rel
+        s0 = p.read_text(encoding="utf-8")
+        s1, placed = place_tool(s0, c, sl.get("tool"), anchor_id)
+        nt += placed
+        if s1 != s0:
+            p.write_text(s1, encoding="utf-8")
+    print(f"tool units: {nt} of {len(TOOL_PAGES)}" + ("" if sl.get("tool") else " (no 'tool' slot id - tools stay ad-free)"))
     pub = c.replace("ca-", "")
     (ROOT / "ads.txt").write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     print(f"patched {len(todo)} pages; wrote ads.txt")
